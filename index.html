@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Advent of Agents — Day 5: 生产级可观察性</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #0f4c81; color: white; padding: 20px; text-align: center; }
+    main { padding: 20px; }
+    h1, h2 { color: #0a3a66; }
+    .section { margin-bottom: 30px; }
+    code { background: #f4f4f4; padding: 2px 4px; border-radius: 4px; }
+    .note { background: #fffae6; border-left: 4px solid #ffd800; padding: 10px; margin: 15px 0; }
+    footer { text-align: center; padding: 10px; font-size: 0.9em; color: #555; border-top: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Advent of Agents — Day 5</h1>
+  <p>你的代理已部署，但它到底在做什么？</p>
+</header>
+
+<main>
+
+  <section class="section">
+    <h2>核心内容摘要</h2>
+    <p>
+      Day 5 的主题是 生产级可观察性（Production-grade Observability）。  
+      Google 的 Advent of Agents 教程现在展示了如何利用 Agent Starter Pack 内建的生产级可观察性功能，让你无需配置就能获得运行时指标与日志。
+    </p>
+
+    <div class="note">
+      <strong>重要说明：</strong>以下内容是根据官方发布摘要整理的页面重建版，并非原站完整抓取，适合本地展示与学习。
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>为什么这很重要</h2>
+    <p>
+      在构建 AI 代理（AI Agents）的过程中，大多数团队在本地开发完后才意识到需要设置可观察性系统（如追踪工具调用、监控延迟和日志分析）。  
+      Day 5 强调的是：从一开始部署代理就具备企业级可观察性，而不是后置补救。
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Day 5 的主要功能点</h2>
+
+    <h3>📊 1. 代理遥测（Agent Telemetry）</h3>
+    <p>
+      自动将代理执行流程导出到 Cloud Trace，可以分析执行延迟、工具调用时间和完整对话流程。  
+      这意味着你能看到代理在生产环境中真实执行路径，而不是简单的打印日志。 
+    </p>
+
+    <h3>📜 2. 提示-响应日志（Prompt-Response Logging）</h3>
+    <p>
+      这一日志系统通过 Terraform 全流程配置，根据默认设置，会：
+    </p>
+    <ul>
+      <li>在 Google Cloud Storage（GCS）中写入遥测 JSONL 文件</li>
+      <li>自动配置 BigQuery Delta Lake 预设视图用于查询分析</li>
+      <li>为日志分析配置日志桶与保留策略</li>
+      <li>避免将敏感数据写入日志内容（只写模型元数据）</li>
+    </ul>
+    <p>
+      这些日志数据整合后可以通过标准查询语言（SQL）在 BigQuery 中进行分析。
+    </p>
+
+    <h3>⚙️ 3. 零配置可观察性（Zero-Config Observability）</h3>
+    <p>
+      你只需要使用 Agent Starter Pack 的模板命令部署代理，然后就能自动启用可观察性，无需单独编写配置或插桩代码。  
+      这个设计极大降低了生产级监控系统的入门门槛。
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>示例部署命令</h2>
+    <p>典型的代理启动与部署命令示例：</p>
+    <pre><code>uvx agent-starter-pack create my-agent -a adk_base -d agent_engine
+make deploy
+    </code></pre>
+    <p>
+      上述操作将创建一个基础 ADK 代理并部署，同时启用可观察性基础设施（Cloud Trace、日志管道等）。 
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>你可以从这里继续</h2>
+    <ul>
+      <li>查看 Day 1–4 内容，理解从快速入门到部署准备的步骤</li>
+      <li>阅读 Agent Starter Pack 文档了解更多可观察性配置细节</li>
+      <li>探索 BigQuery 和 Cloud Trace 控制台，分析你的代理运行指标</li>
+    </ul>
+  </section>
+  <section class="section">
+    <h2><a href="https://andyyyuu.github.io/learn/" target="_blank">
+  links: Obersvability guide
+</a></h2>
+    
+  </section>
+  <section class="section">
+    <h2><a href="https://github.com/GoogleCloudPlatform/agent-starter-pack" target="_blank">
+  links: Agent Starter pack github
+</a></h2>
+    
+  </section>
+
+</main>
+
+<footer>
+  <p>内容整理自 Advent of Agents Day 5 概述与社区分享，不代表官方完整页面结构。 | © 2025</p>
+</footer>
+
+</body>
+</html>
